@@ -1,46 +1,89 @@
-# Getting Started with Create React App
+# 🎮 EPLAY — Loja de videojogos
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend de uma **loja online de videojogos**: destaque do dia, promoções, lançamentos e categorias, página de detalhe de cada jogo com galeria, carrinho de compras e checkout com validação de formulários. Os dados vêm de uma API REST.
 
-## Available Scripts
+🔗 **Demo:** [eplay-mocha.vercel.app](https://eplay-mocha.vercel.app)
 
-In the project directory, you can run:
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat&logo=redux&logoColor=white)
+![Styled Components](https://img.shields.io/badge/Styled_Components-DB7093?style=flat&logo=styledcomponents&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-### `npm start`
+![Página inicial](screenshots/home.jpg)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 📸 Ecrãs
 
-### `npm test`
+| Página do jogo | Carrinho |
+|---|---|
+| ![Página do jogo](screenshots/produto.jpg) | ![Carrinho](screenshots/carrinho.jpg) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Checkout |
+|---|
+| ![Checkout](screenshots/checkout.jpg) |
 
-### `npm run build`
+## ✨ Funcionalidades
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Página inicial com **destaque do dia**, **promoções** e **em breve**
+- Página de **categorias** (Ação, Desporto, Simulação, Luta, RPG)
+- Página de **detalhe do jogo** com descrição, ficha técnica e galeria de imagens e vídeos
+- **Carrinho lateral**: adicionar e remover jogos, total e número de itens
+- **Checkout** com dados de cobrança, entrega digital e pagamento (boleto ou cartão de crédito)
+- Validação de formulários com **Formik + Yup** e máscaras nos campos (CPF, cartão, validade)
+- Envio da encomenda para a API (POST) e confirmação do pedido
+- Loaders durante o carregamento e **menu responsivo** para telemóvel
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Tecnologias
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Área | Tecnologia |
+|---|---|
+| Base | React 18 + TypeScript |
+| Estado global | Redux Toolkit |
+| Pedidos à API | RTK Query |
+| Rotas | React Router, React Router Hash Link |
+| Formulários | Formik + Yup, react-input-mask |
+| Estilos | Styled Components |
+| Deploy | Vercel |
 
-### `npm run eject`
+## 🔌 API
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Os dados vêm de `https://api-ebac.vercel.app/api/eplay`:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Método | Endpoint | Utilização |
+|---|---|---|
+| GET | `/destaque` | Jogo em destaque |
+| GET | `/promocoes` · `/em-breve` | Listas da página inicial |
+| GET | `/acao` · `/esportes` · `/simulacao` · `/luta` · `/rpg` | Jogos por categoria |
+| GET | `/jogos/:id` | Detalhe do jogo |
+| POST | `/checkout` | Envio da encomenda |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## 📁 Estrutura
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```
+src/
+├── components/   # Header, Banner, Card, ProductsList, Gallery, Cart, Footer…
+├── pages/        # Home, Categories, Product, Checkout
+├── services/     # API com RTK Query
+├── store/        # Store Redux e slice do carrinho
+├── utils/        # Formatação de preços e totais
+└── routes.tsx    # Rotas da aplicação
+```
 
-## Learn More
+## ▶️ Como executar
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+git clone https://github.com/hannasampaio/eplay.git
+cd eplay
+npm install
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📚 Contexto
+
+Projeto desenvolvido no âmbito da formação **Full Stack Java da EBAC**, a partir de um repositório base fornecido no curso.
+
+---
+
+Desenvolvido por **Hanna Sampaio** · [LinkedIn](https://www.linkedin.com/in/hannasampaio7/) · [GitHub](https://github.com/hannasampaio)
